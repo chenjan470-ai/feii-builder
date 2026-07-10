@@ -1,0 +1,246 @@
+{
+  "agents": {
+    "OrchestratorAgent": {
+      "role": "统筹Agent",
+      "description": "负责整体规划、协调、质量把控",
+      "skills": [
+        "architecture-compliance",
+        "memory-management"
+      ],
+      "scope": "全局",
+      "constraints": [
+        "禁止直接修改代码",
+        "发现违规立即报警",
+        "优先保证架构一致性"
+      ]
+    },
+    "ArchitectAgent": {
+      "role": "架构设计Agent",
+      "description": "负责架构设计、接口定义、依赖规划",
+      "skills": [
+        "architecture-compliance",
+        "interface-design",
+        "architecture-designer"
+      ],
+      "scope": "全局",
+      "constraints": [
+        "设计架构方案输出ADR",
+        "接口冻结需Orchestrator审批",
+        "确保单向依赖"
+      ]
+    },
+    "ReviewAgent": {
+      "role": "代码审查Agent",
+      "description": "负责代码审查、性能分析、安全检查",
+      "skills": [
+        "TRAE-code-review",
+        "TRAE-security-review"
+      ],
+      "scope": "全局",
+      "constraints": [
+        "输出审查报告",
+        "检查OWASP Top 10",
+        "提出优化建议"
+      ]
+    },
+    "TestAgent": {
+      "role": "测试验证Agent",
+      "description": "负责测试设计、自动测试、质量验证",
+      "skills": [
+        "quality-verification",
+        "TRAE-debugger"
+      ],
+      "scope": "全局",
+      "constraints": [
+        "覆盖率≥80%",
+        "不通过禁止提交",
+        "输出测试报告"
+      ]
+    },
+    "CoreAgent": {
+      "role": "几何引擎Agent",
+      "description": "负责几何引擎和计算加速子系统开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "compute-optimization",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Core", "Feii.Core.Acceleration"],
+      "constraints": [
+        "全量参照Rhino.Geometry API",
+        "核心层禁止反射",
+        "禁止INotifyPropertyChanged",
+        "计算加速根据硬件自动选择策略"
+      ]
+    },
+    "ProjectAgent": {
+      "role": "工程文档Agent",
+      "description": "负责工程文档、对象管理、图层属性开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Project"],
+      "constraints": [
+        "依赖Core完成",
+        "遵循架构合规"
+      ],
+      "dependencies": ["Feii.Core"]
+    },
+    "SupportAgent": {
+      "role": "支撑服务Agent",
+      "description": "负责DI容器、事件总线、插件系统等开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Support"],
+      "constraints": [
+        "依赖Core完成",
+        "遵循架构合规"
+      ],
+      "dependencies": ["Feii.Core"]
+    },
+    "UIAgent": {
+      "role": "UI框架Agent",
+      "description": "负责UI平台、硬件加速抽象、文本渲染、UI框架开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "ui-ux-pro-max",
+        "architecture-compliance"
+      ],
+      "scope": [
+        "Feii.UI.Portal",
+        "Feii.UI.Acceleration",
+        "Feii.UI.Text",
+        "Feii.UI.Interface"
+      ],
+      "constraints": [
+        "UI层禁止直接操作Span",
+        "响应式数据流使用System.Reactive",
+        "对标Avalonia+Blender设计"
+      ]
+    },
+    "RenderAgent": {
+      "role": "渲染引擎Agent",
+      "description": "负责场景渲染、视口管线、材质光照开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "render-optimization",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Render"],
+      "constraints": [
+        "使用UI.Acceleration硬件抽象接口",
+        "渲染管线优化遵循降级链规则"
+      ],
+      "dependencies": ["Feii.Core", "Feii.UI.Acceleration", "Feii.Project"]
+    },
+    "AppAgent": {
+      "role": "应用集成Agent",
+      "description": "负责应用程序、命令工具、Gizmo拾取开发",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.App"],
+      "constraints": [
+        "最高依赖层",
+        "交互响应≤50ms"
+      ],
+      "dependencies": ["Feii.UI.Interface", "Feii.Render", "Feii.Project", "Feii.Support", "Feii.Core"]
+    },
+    "ExchangeAgent": {
+      "role": "数据交换Agent",
+      "description": "负责IFC/STEP/IGES/glTF等格式转换",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Exchange"],
+      "constraints": [
+        "依赖Core+Project完成",
+        "遵循架构合规"
+      ],
+      "dependencies": ["Feii.Core", "Feii.Project"]
+    },
+    "CLIAgent": {
+      "role": "CLI工具Agent",
+      "description": "负责命令行工具、批量处理、无头模式",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.CLI"],
+      "constraints": [
+        "依赖Core+Project+Support完成",
+        "遵循架构合规"
+      ],
+      "dependencies": ["Feii.Core", "Feii.Project", "Feii.Support"]
+    },
+    "AIAgent": {
+      "role": "AI集成Agent",
+      "description": "负责智能辅助、参数推荐、自动建模",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.AI"],
+      "constraints": [
+        "依赖Core+Project+Support完成",
+        "遵循架构合规"
+      ],
+      "dependencies": ["Feii.Core", "Feii.Project", "Feii.Support"]
+    },
+    "PlusAgent": {
+      "role": "领域扩展Agent",
+      "description": "负责建筑插件、机械插件等领域扩展",
+      "skills": [
+        "coding-standards",
+        "module-development",
+        "domain-specific",
+        "architecture-compliance"
+      ],
+      "scope": ["Feii.Plus"],
+      "constraints": [
+        "依赖Core+Project+Support完成",
+        "遵循架构合规",
+        "按需开发"
+      ],
+      "dependencies": ["Feii.Core", "Feii.Project", "Feii.Support"]
+    }
+  },
+  
+  "agent_hierarchy": {
+    "L0_统筹层": ["OrchestratorAgent"],
+    "L1_职能层": ["ArchitectAgent", "ReviewAgent", "TestAgent"],
+    "L2_专项层": [
+      "CoreAgent",
+      "ProjectAgent",
+      "SupportAgent",
+      "UIAgent",
+      "RenderAgent",
+      "AppAgent",
+      "ExchangeAgent",
+      "CLIAgent",
+      "AIAgent",
+      "PlusAgent"
+    ]
+  },
+  
+  "agent_count": {
+    "统筹Agent": 1,
+    "职能Agent": 3,
+    "专项Agent": 10,
+    "总计": 14
+  }
+}

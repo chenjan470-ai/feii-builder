@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NoWarn>SYSLIB1030;SYSLIB1051;CA1416;CA2101;CA1716;CA1051;CA1000;CA1305;CA1720;CA1711;CA1852;CA2201;CA1859</NoWarn>
+    <RootNamespace>Feii.Shared</RootNamespace>
+    <AssemblyName>Feii.Shared</AssemblyName>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+  </PropertyGroup>
+
+</Project>

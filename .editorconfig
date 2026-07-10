@@ -1,0 +1,67 @@
+# EditorConfig for Feii Project Root
+# 排除非代码目录的语法检查
+
+root = true
+
+# 排除 .trae 配置目录（Skills模板文件不需要语法检查）
+# 模板文件包含占位符 {EntityName}，不是有效的 C# 代码
+[.trae/**]
+# 禁用所有C#诊断
+dotnet_analyzer_diagnostic.severity = none
+csharp_analyzer_diagnostic.severity = none
+charset = utf-8
+indent_style = space
+indent_size = 4
+end_of_line = lf
+# 禁用所有诊断
+dotnet_diagnostic.IDE0001.severity = none
+dotnet_diagnostic.IDE0002.severity = none
+dotnet_diagnostic.IDE0003.severity = none
+dotnet_diagnostic.IDE0004.severity = none
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0007.severity = none
+dotnet_diagnostic.IDE0010.severity = none
+dotnet_diagnostic.IDE0028.severity = none
+dotnet_diagnostic.IDE0040.severity = none
+dotnet_diagnostic.IDE0044.severity = none
+dotnet_diagnostic.IDE0051.severity = none
+dotnet_diagnostic.IDE0056.severity = none
+dotnet_diagnostic.IDE0059.severity = none
+dotnet_diagnostic.IDE0060.severity = none
+dotnet_diagnostic.IDE0062.severity = none
+dotnet_diagnostic.IDE0080.severity = none
+dotnet_diagnostic.IDE1006.severity = none
+dotnet_diagnostic.SA1600.severity = none
+
+# Skills模板文件 - 完全禁用分析
+[.trae/skills/**/templates/*.cs]
+dotnet_analyzer_diagnostic.severity = none
+csharp_analyzer_diagnostic.severity = none
+generated_code = true
+
+# Markdown文件配置
+[*.md]
+charset = utf-8
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# YAML文件配置
+[*.{yaml,yml}]
+charset = utf-8
+indent_style = space
+indent_size = 2
+
+# JSON文件配置
+[*.json]
+charset = utf-8
+indent_style = space
+indent_size = 2
+
+# PowerShell脚本配置
+[*.ps1]
+charset = utf-8
+indent_style = space
+indent_size = 4
+end_of_line = crlf

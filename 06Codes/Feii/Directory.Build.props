@@ -1,0 +1,77 @@
+<Project>
+  <!--
+    目录级别统一构建配置
+    用于统一管理所有子项目的代码分析、编译选项等配置
+  -->
+
+  <PropertyGroup>
+    <!-- 目标框架版本 -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- 隐式命名空间引用 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Nullable引用类型 -->
+    <Nullable>enable</Nullable>
+
+    <!-- 允许不安全代码块（几何算法需要） -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- 代码分析级别：latest-recommended 启用最新的推荐规则 -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <!--
+      统一排除的警告列表
+      
+      编译器警告：
+      - SYSLIB1030: 源生成器相关警告
+      - SYSLIB1051: 源生成器配置警告
+      
+      设计规则（可根据项目需要选择性启用）：
+      - CA1000: 静态成员设计
+      - CA1002: 不要暴露List<T>（API设计选择）
+      - CA1051: 不要声明可见的实例字段
+      - CA1707: 标识符不应包含下划线（调试脚本可豁免）
+      - CA1711: 标识符不应具有不正确后缀
+      - CA1716: 标识符不应与关键字冲突
+      - CA1720: 标识符不应包含类型名称
+      
+      实现规则：
+      - CA1062: 验证公共方法的参数（过于严格，库内部方法可豁免）
+      - CA1069: 枚举值应具有值0
+      - CA1822: 将成员标记为静态
+      - CA1823: 避免未使用的私有字段（可能是有意设计）
+      
+      全球化规则：
+      - CA1304: 不要使用区域性敏感的字符串方法
+      - CA1305: 不要使用字符串方法（区域设置相关）
+      - CA1307: 指定StringComparison（可选改进）
+      - CA1310: 指定StringComparison（可选改进）
+      - CA1311: 指定区域性或使用固定版本
+      - CA1866: 使用char参数的IndexOf
+      
+      安全规则：
+      - CA1416: 平台兼容性
+      - CA2101: P/Invoke字符串参数
+      
+      可维护性规则：
+      - CA1852: Seal类型
+      - CA1859: 使用具体类型
+      
+      用法规则：
+      - CA2007: 调用ConfigureAwait（库代码可豁免）
+      - CA2201: 不要引发保留的异常类型
+      - CA2208: 正确实例化异常参数
+    -->
+    <NoWarn>
+      SYSLIB1030;SYSLIB1051;
+      CA1000;CA1002;CA1051;CA1707;CA1711;CA1716;CA1720;
+      CA1062;CA1069;CA1822;CA1823;
+      CA1304;CA1305;CA1307;CA1310;CA1311;CA1866;
+      CA1416;CA2101;
+      CA1852;CA1859;
+      CA2007;CA2201;CA2208
+    </NoWarn>
+  </PropertyGroup>
+
+</Project>

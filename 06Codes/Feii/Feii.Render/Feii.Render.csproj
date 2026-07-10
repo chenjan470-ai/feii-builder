@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Feii.Core\Feii.Core.csproj" />
+    <ProjectReference Include="..\Feii.UI.Acceleration\Feii.UI.Acceleration.csproj" />
+    <ProjectReference Include="..\Feii.Project\Feii.Project.csproj" />
+    <ProjectReference Include="..\Feii.Shared\Feii.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

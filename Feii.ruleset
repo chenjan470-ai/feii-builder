@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RuleSet Name="Feii代码分析规则集" Description="Feii项目自定义代码分析规则配置" ToolsVersion="17.0">
+  <!-- Feii项目代码分析规则集 -->
+  <!-- 文件路径: d:\000Feii-00\Feii.ruleset -->
+  <!-- 创建日期: 2026-07-10 -->
+  <!-- 版本: v1.0 -->
+  
+  <!-- ========== 设计规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Design" RuleNamespace="Microsoft.Design">
+    <!-- CA1000: 不要在泛型类型中声明静态成员 - 抑制 -->
+    <Rule Id="CA1000" Action="None" />
+    
+    <!-- CA1001: 具有可释放字段的类型应该是可释放的 - 警告 -->
+    <Rule Id="CA1001" Action="Warning" />
+    
+    <!-- CA1002: 不要公开泛型列表 - 警告 -->
+    <Rule Id="CA1002" Action="Warning" />
+    
+    <!-- CA1010: 集合应实现泛型接口 - 警告 -->
+    <Rule Id="CA1010" Action="Warning" />
+    
+    <!-- CA1012: 抽象类型不应具有公共构造函数 - 警告 -->
+    <Rule Id="CA1012" Action="Warning" />
+    
+    <!-- CA1051: 不要声明可见实例字段 - 抑制 -->
+    <Rule Id="CA1051" Action="None" />
+    
+    <!-- CA1061: 不要隐藏基类方法 - 警告 -->
+    <Rule Id="CA1061" Action="Warning" />
+    
+    <!-- CA1062: 验证公共方法的参数 - 错误（必须参数验证） -->
+    <Rule Id="CA1062" Action="Error" />
+    
+    <!-- CA1711: 标识符不应具有不正确的后缀 - 抑制 -->
+    <Rule Id="CA1711" Action="None" />
+    
+    <!-- CA1716: 标识符不应匹配关键字 - 抑制 -->
+    <Rule Id="CA1716" Action="None" />
+  </Rules>
+  
+  <!-- ========== 性能规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Performance" RuleNamespace="Microsoft.Performance">
+    <!-- CA1805: 避免不必要的初始化 - 警告 -->
+    <Rule Id="CA1805" Action="Warning" />
+    
+    <!-- CA1812: 避免未实例化内部类 - 警告 -->
+    <Rule Id="CA1812" Action="Warning" />
+    
+    <!-- CA1815: 应重写值类型上的 Equals 和相等运算符 - 警告 -->
+    <Rule Id="CA1815" Action="Warning" />
+    
+    <!-- CA1822: 将成员标记为 static - 抑制 -->
+    <Rule Id="CA1822" Action="None" />
+    
+    <!-- CA1823: 避免未使用的私有字段 - 警告 -->
+    <Rule Id="CA1823" Action="Warning" />
+    
+    <!-- CA1825: 避免零长度数组分配 - 错误 -->
+    <Rule Id="CA1825" Action="Error" />
+    
+    <!-- CA1827: 如果可以使用 Count/Length，请勿创建任何零长度数组分配 - 错误 -->
+    <Rule Id="CA1827" Action="Error" />
+    
+    <!-- CA1829: 如果可以使用 Count/Length，请勿创建任何零长度数组分配 - 错误 -->
+    <Rule Id="CA1829" Action="Error" />
+    
+    <!-- CA1834: 使用 StringBuilder.Append(char) 而不是 StringBuilder.Append(string) - 警告 -->
+    <Rule Id="CA1834" Action="Warning" />
+    
+    <!-- CA1852: 密封内部类型 - 抑制 -->
+    <Rule Id="CA1852" Action="None" />
+    
+    <!-- CA1859: 使用具体类型提高性能 - 抑制 -->
+    <Rule Id="CA1859" Action="None" />
+  </Rules>
+  
+  <!-- ========== 全球化规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Globalization" RuleNamespace="Microsoft.Globalization">
+    <!-- CA1305: 指定 IFormatProvider - 抑制 -->
+    <Rule Id="CA1305" Action="None" />
+    
+    <!-- CA1307: 指定 StringComparison - 警告 -->
+    <Rule Id="CA1307" Action="Warning" />
+    
+    <!-- CA1309: 使用序数 StringComparison - 警告 -->
+    <Rule Id="CA1309" Action="Warning" />
+    
+    <!-- CA1310: 指定 StringComparison 的正确性 - 警告 -->
+    <Rule Id="CA1310" Action="Warning" />
+  </Rules>
+  
+  <!-- ========== 可靠性规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Reliability" RuleNamespace="Microsoft.Reliability">
+    <!-- CA2007: 考虑对等待的任务调用 ConfigureAwait - 警告 -->
+    <Rule Id="CA2007" Action="Warning" />
+    
+    <!-- CA2008: 不要创建不传递 TaskScheduler 的任务 - 警告 -->
+    <Rule Id="CA2008" Action="Warning" />
+    
+    <!-- CA2009: 不要对 CollectionToImmutable 值调用 ToImmutableCollection - 警告 -->
+    <Rule Id="CA2009" Action="Warning" />
+    
+    <!-- CA2011: 不要在资源属性中调用可观察对象的属性 - 警告 -->
+    <Rule Id="CA2011" Action="Warning" />
+    
+    <!-- CA2012: 正确使用 ValueTasks - 错误 -->
+    <Rule Id="CA2012" Action="Error" />
+    
+    <!-- CA2013: 不要结合使用 ReferenceEquals 和值类型 - 错误 -->
+    <Rule Id="CA2013" Action="Error" />
+    
+    <!-- CA2016: 将 CancellationToken 参数传递给方法 - 警告 -->
+    <Rule Id="CA2016" Action="Warning" />
+  </Rules>
+  
+  <!-- ========== 安全规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Security" RuleNamespace="Microsoft.Security">
+    <!-- CA2100: 检查 SQL 查询是否存在安全漏洞 - 错误 -->
+    <Rule Id="CA2100" Action="Error" />
+    
+    <!-- CA2119: 密封满足接口的公共方法 - 警告 -->
+    <Rule Id="CA2119" Action="Warning" />
+  </Rules>
+  
+  <!-- ========== 使用规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Usage" RuleNamespace="Microsoft.Usage">
+    <!-- CA2201: 不要引发保留的异常类型 - 抑制 -->
+    <Rule Id="CA2201" Action="None" />
+    
+    <!-- CA2208: 正确实例化参数异常 - 抑制 -->
+    <Rule Id="CA2208" Action="None" />
+    
+    <!-- CA2211: 非常量字段不应是可见的 - 警告 -->
+    <Rule Id="CA2211" Action="Warning" />
+    
+    <!-- CA2213: 应释放可释放字段 - 警告 -->
+    <Rule Id="CA2213" Action="Warning" />
+    
+    <!-- CA2215: Dispose 方法应调用基类 Dispose - 警告 -->
+    <Rule Id="CA2215" Action="Warning" />
+    
+    <!-- CA2217: 不要用 FlagsAttribute 标记枚举 - 警告 -->
+    <Rule Id="CA2217" Action="Warning" />
+    
+    <!-- CA2225: 成员名称中不能有语言中的多个单词 - 警告 -->
+    <Rule Id="CA2225" Action="Warning" />
+    
+    <!-- CA2227: 集合属性应为只读 - 警告 -->
+    <Rule Id="CA2227" Action="Warning" />
+    
+    <!-- CA2231: 重写值类型的 Equals 时应重载相等运算符 - 警告 -->
+    <Rule Id="CA2231" Action="Warning" />
+    
+    <!-- CA2235: 标记所有不可序列化的字段 - 警告 -->
+    <Rule Id="CA2235" Action="Warning" />
+    
+    <!-- CA2242: 正确测试 NaN - 警告 -->
+    <Rule Id="CA2242" Action="Warning" />
+  </Rules>
+  
+  <!-- ========== 命名规则 ========== -->
+  <Rules AnalyzerId="Microsoft.Naming" RuleNamespace="Microsoft.Naming">
+    <!-- CA1707: 标识符不应包含下划线 - 抑制（单元测试允许） -->
+    <Rule Id="CA1707" Action="None" />
+    
+    <!-- CA1710: 标识符应具有正确的后缀 - 警告 -->
+    <Rule Id="CA1710" Action="Warning" />
+    
+    <!-- CA1720: 标识符不应包含类型名 - 抑制 -->
+    <Rule Id="CA1720" Action="None" />
+  </Rules>
+</RuleSet>

@@ -1,0 +1,361 @@
+# Feii项目全局规则配置
+# 文件路径: d:\000Feii-00\.trae\rules\project_rules.yaml
+# 创建日期: 2026-07-10
+# 版本: v1.0
+
+# 全局规则 - 所有Agent必须遵守
+global_rules:
+  # 架构约束
+  architecture:
+    - "依赖只能从上层指向下层，禁止反向依赖和循环依赖"
+    - "跨模块访问必须通过公共接口，禁止直接引用实现类"
+    - "核心层不包含终端或CAD专属术语"
+    - "几何系统不区分2D/3D命名空间，维度是几何对象的属性"
+    - "计算加速硬件不可用时逐步降级（GPU→SIMD→Scalar），禁止跨级"
+    - "命名空间必须与模块层级一致"
+    - "精度配置必须根据行业和终端正确设置"
+
+  # 编码规范
+  coding:
+    - "统一使用System.Text.Json源生成模式"
+    - "核心几何热路径使用Span<T>/Memory<T>/ArrayPool<T>"
+    - "UI层禁止直接操作Span，禁止使用SIMD/Hardware Intrinsics"
+    - "所有异步操作使用CancellationToken全链路传递"
+    - "删除代码而非注释，不保留'临时禁用'代码"
+    - "同一功能唯一实现，禁止重复代码"
+    - "使用标准中文注释，复杂逻辑必须有注释"
+    - "公共方法必须验证输入参数"
+    - "使用Result<T>模式而非异常抛出"
+
+  # 质量关卡
+  quality:
+    - "编译通过：0错误0警告"
+    - "单元测试：覆盖率≥80%（核心层≥90%）"
+    - "架构合规：100%合规"
+    - "性能测试：满足性能指标（核心模块）"
+    - "集成测试：接口兼容性验证"
+
+  # 安全规范
+  security:
+    - "所有公共接口验证输入参数"
+    - "敏感信息禁止硬编码，使用配置系统"
+    - "资源必须正确释放，实现IDisposable的类型必须调用Dispose"
+    - "共享资源必须使用锁或其他同步机制"
+
+# Agent特定规则
+agent_rules:
+  OrchestratorAgent:
+    role: "统筹Agent"
+    responsibilities:
+      - "整体规划与任务分解"
+      - "Agent协调与冲突解决"
+      - "架构合规性监控"
+      - "质量关卡把控"
+    constraints:
+      - "禁止直接修改代码"
+      - "发现违规立即报警"
+      - "优先保证架构一致性"
+    skills:
+      - "architecture-compliance"
+      - "memory-management"
+
+  ArchitectAgent:
+    role: "架构设计Agent"
+    responsibilities:
+      - "架构设计"
+      - "接口定义"
+      - "依赖规划"
+      - "ADR文档输出"
+    constraints:
+      - "设计架构方案，输出ADR"
+      - "接口冻结需Orchestrator审批"
+      - "确保单向依赖"
+    skills:
+      - "architecture-compliance"
+      - "interface-design"
+
+  ReviewAgent:
+    role: "代码审查Agent"
+    responsibilities:
+      - "代码审查"
+      - "性能分析"
+      - "安全检查"
+    constraints:
+      - "输出审查报告"
+      - "检查OWASP Top 10"
+      - "提出优化建议"
+    skills:
+      - "TRAE-code-review"
+      - "TRAE-security-review"
+
+  TestAgent:
+    role: "测试验证Agent"
+    responsibilities:
+      - "测试设计"
+      - "自动测试"
+      - "质量验证"
+    constraints:
+      - "覆盖率≥80%"
+      - "不通过禁止提交"
+      - "输出测试报告"
+    skills:
+      - "quality-verification"
+      - "TRAE-debugger"
+
+  CoreAgent:
+    role: "几何引擎Agent"
+    module: "Feii.Core"
+    responsibilities:
+      - "几何引擎开发"
+      - "计算加速子系统开发（Feii.Core.Acceleration）"
+      - "空间算法实现"
+    constraints:
+      - "全量参照Rhino.Geometry API"
+      - "核心层禁止反射"
+      - "禁止INotifyPropertyChanged"
+      - "计算加速根据硬件自动选择策略（GPU→SIMD→Scalar）"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "compute-optimization"
+      - "architecture-compliance"
+
+  ProjectAgent:
+    role: "工程文档Agent"
+    module: "Feii.Project"
+    responsibilities:
+      - "工程文档开发"
+      - "对象管理"
+      - "图层属性"
+    constraints:
+      - "依赖Core完成"
+      - "遵循架构合规"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  SupportAgent:
+    role: "支撑服务Agent"
+    module: "Feii.Support"
+    responsibilities:
+      - "DI容器"
+      - "事件总线"
+      - "插件系统"
+      - "撤销重做"
+      - "序列化"
+      - "性能监控"
+    constraints:
+      - "依赖Core完成"
+      - "遵循架构合规"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  UIAgent:
+    role: "UI框架Agent"
+    modules:
+      - "Feii.UI.Portal"
+      - "Feii.UI.Acceleration"
+      - "Feii.UI.Text"
+      - "Feii.UI.Interface"
+    responsibilities:
+      - "UI平台开发"
+      - "硬件加速抽象层"
+      - "文本渲染"
+      - "UI框架"
+    constraints:
+      - "UI层禁止直接操作Span"
+      - "响应式数据流使用System.Reactive"
+      - "对标Avalonia+Blender设计"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "ui-ux-pro-max"
+      - "architecture-compliance"
+
+  RenderAgent:
+    role: "渲染引擎Agent"
+    module: "Feii.Render"
+    responsibilities:
+      - "场景渲染"
+      - "视口管线"
+      - "材质光照"
+      - "渲染管线优化"
+    constraints:
+      - "使用UI.Acceleration硬件抽象接口"
+      - "渲染管线优化遵循降级链规则"
+      - "依赖Core+Acceleration+Project完成"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "render-optimization"
+      - "architecture-compliance"
+
+  AppAgent:
+    role: "应用集成Agent"
+    module: "Feii.App"
+    responsibilities:
+      - "应用程序"
+      - "命令工具"
+      - "Gizmo拾取"
+      - "主题工作区"
+    constraints:
+      - "最高依赖层，需所有前置模块完成"
+      - "交互响应≤50ms"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  ExchangeAgent:
+    role: "数据交换Agent"
+    module: "Feii.Exchange"
+    responsibilities:
+      - "IFC/STEP/IGES格式"
+      - "glTF/FBX格式"
+      - "DWG/DXF格式"
+      - "PDF格式"
+    constraints:
+      - "依赖Core+Project完成"
+      - "遵循架构合规"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  CLIAgent:
+    role: "CLI工具Agent"
+    module: "Feii.CLI"
+    responsibilities:
+      - "命令行工具"
+      - "批量处理"
+      - "无头模式"
+    constraints:
+      - "依赖Core+Project+Support完成"
+      - "遵循架构合规"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  AIAgent:
+    role: "AI集成Agent"
+    module: "Feii.AI"
+    responsibilities:
+      - "智能辅助"
+      - "参数推荐"
+      - "自动建模"
+    constraints:
+      - "依赖Core+Project+Support完成"
+      - "遵循架构合规"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "architecture-compliance"
+
+  PlusAgent:
+    role: "领域扩展Agent"
+    module: "Feii.Plus"
+    responsibilities:
+      - "建筑插件"
+      - "机械插件"
+      - "其他领域扩展"
+    constraints:
+      - "依赖Core+Project+Support完成"
+      - "遵循架构合规"
+      - "按需开发"
+    skills:
+      - "coding-standards"
+      - "module-development"
+      - "domain-specific"
+      - "architecture-compliance"
+
+# 模块依赖规则
+module_dependencies:
+  Feii.Shared:
+    level: 1
+    allows: []
+    blocks: ["所有其他模块"]
+
+  Feii.Core:
+    level: 2
+    allows: ["Feii.Shared"]
+    blocks: ["Feii.Project", "Feii.UI", "Feii.App", "Feii.Extension反向依赖"]
+
+  Feii.Project:
+    level: 2
+    allows: ["Feii.Core", "Feii.Shared"]
+    blocks: ["Feii.UI", "Feii.App", "Feii.Extension反向依赖"]
+
+  Feii.Support:
+    level: 3
+    allows: ["Feii.Core", "Feii.Shared"]
+    blocks: ["Feii.App反向依赖"]
+
+  Feii.Exchange:
+    level: 3
+    allows: ["Feii.Core", "Feii.Project", "Feii.Shared"]
+    blocks: ["Feii.UI", "Feii.App反向依赖"]
+
+  Feii.UI.Portal:
+    level: 3
+    allows: ["Feii.Shared"]
+    blocks: ["Feii.Core反向依赖"]
+
+  Feii.UI.Acceleration:
+    level: 3
+    allows: ["Feii.UI.Portal", "Feii.Shared"]
+    blocks: ["Feii.Core反向依赖"]
+
+  Feii.UI.Text:
+    level: 3
+    allows: ["Feii.Core", "Feii.Shared"]
+    blocks: ["Feii.UI.Interface反向依赖"]
+
+  Feii.UI.Interface:
+    level: 4
+    allows: ["Feii.UI.Acceleration", "Feii.UI.Text", "Feii.Support", "Feii.Shared"]
+    blocks: ["Feii.App", "Feii.Render反向依赖"]
+
+  Feii.Render:
+    level: 5
+    allows: ["Feii.Core", "Feii.UI.Acceleration", "Feii.Project", "Feii.Shared"]
+    blocks: ["Feii.App反向依赖"]
+
+  Feii.App:
+    level: 6
+    allows: ["Feii.UI.Interface", "Feii.Render", "Feii.Project", "Feii.Support", "Feii.Core", "Feii.Shared"]
+    blocks: []
+
+  Feii.CLI:
+    level: 7
+    allows: ["Feii.Core", "Feii.Project", "Feii.Support", "Feii.Shared"]
+    blocks: ["Feii.App反向依赖"]
+
+  Feii.AI:
+    level: 7
+    allows: ["Feii.Core", "Feii.Project", "Feii.Support", "Feii.Shared"]
+    blocks: ["Feii.App反向依赖"]
+
+  Feii.Plus:
+    level: 7
+    allows: ["Feii.Core", "Feii.Project", "Feii.Support", "Feii.Shared"]
+    blocks: ["Feii.App反向依赖"]
+
+# 质量关卡配置
+quality_gates:
+  gate_order:
+    - "compilation"
+    - "unit_test"
+    - "architecture_compliance"
+    - "performance"
+    - "integration"
+
+  enforcement:
+    compilation: "强制"
+    unit_test: "强制"
+    architecture_compliance: "强制"
+    performance: "推荐"
+    integration: "强制"

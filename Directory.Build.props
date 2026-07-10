@@ -1,0 +1,89 @@
+<Project>
+  <!-- Feii项目全局构建属性配置 -->
+  <!-- 文件路径: d:\000Feii-00\Directory.Build.props -->
+  <!-- 创建日期: 2026-07-10 -->
+  <!-- 版本: v1.0 -->
+  
+  <!-- 基础编译属性 -->
+  <PropertyGroup>
+    <!-- 统一目标框架 -->
+    <TargetFramework>net10.0</TargetFramework>
+    
+    <!-- 启用隐式Usings -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    
+    <!-- 启用可空引用类型 -->
+    <Nullable>enable</Nullable>
+    
+    <!-- 允许unsafe代码（几何核心层需要） -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    
+    <!-- 分析级别：最新推荐 -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    
+    <!-- 启用代码分析 -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    
+    <!-- 警告视为错误 -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    
+    <!-- 统一语言版本 -->
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  
+  <!-- 平台特定编译符号 -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('osx'))">
+    <DefineConstants>$(DefineConstants);MACOS</DefineConstants>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('linux'))">
+    <DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+  </PropertyGroup>
+  
+  <!-- 通用警告抑制 -->
+  <PropertyGroup>
+    <!-- SYSLIB1030: 源生成器警告（已知问题） -->
+    <!-- CA1051: 不要声明可见实例字段 -->
+    <!-- CA1305: 指定IFormatProvider -->
+    <!-- CA1852: 密封内部类型 -->
+    <!-- CA1859: 使用具体类型提高性能 -->
+    <!-- CA1711: 标识符不应具有不正确的后缀 -->
+    <!-- CA1000: 不要在泛型类型中声明静态成员 -->
+    <!-- CA2208: 正确实例化参数异常 -->
+    <!-- CA2201: 不要引发保留的异常类型 -->
+    <!-- CA1720: 标识符不应包含类型名 -->
+    <!-- CA1822: 将成员标记为static -->
+    <!-- CA1069: 枚举值不应重复 -->
+    <!-- CA1716: 标识符不应匹配关键字 -->
+    <NoWarn>$(NoWarn);SYSLIB1030;CA1051;CA1305;CA1852;CA1859;CA1711;CA1000;CA2208;CA2201;CA1720;CA1822;CA1069;CA1716</NoWarn>
+  </PropertyGroup>
+  
+  <!-- 代码分析规则集 -->
+  <PropertyGroup>
+    <CodeAnalysisRuleSet>$(MSBuildThisFileDirectory)Feii.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  
+  <!-- 项目级属性（允许各项目覆盖） -->
+  <PropertyGroup>
+    <!-- 是否为核心模块（覆盖率要求90%） -->
+    <IsCoreModule>false</IsCoreModule>
+    
+    <!-- 是否为UI模块（覆盖率要求85%） -->
+    <IsUIModule>false</IsUIModule>
+    
+    <!-- 是否启用性能测试 -->
+    <EnablePerformanceTests>false</EnablePerformanceTests>
+  </PropertyGroup>
+  
+  <!-- 核心模块属性覆盖 -->
+  <PropertyGroup Condition="'$(IsCoreModule)' == 'true'">
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Feii.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  
+  <!-- 注意: 使用中央包管理，包引用由各项目 csproj 定义，版本由 Directory.Packages.props 管理 -->
+</Project>

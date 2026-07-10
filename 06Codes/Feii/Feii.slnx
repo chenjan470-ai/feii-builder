@@ -1,0 +1,18 @@
+<Solution>
+  <Project Path="Feii.AI/Feii.AI.csproj" />
+  <Project Path="Feii.App/Feii.App.csproj" />
+  <Project Path="Feii.CLI/Feii.CLI.csproj" />
+  <Project Path="Feii.Core/Feii.Core.csproj" />
+  <Project Path="Feii.Exchange/Feii.Exchange.csproj" />
+  <Project Path="Feii.Plus/Feii.Plus.csproj" />
+  <Project Path="Feii.Project/Feii.Project.csproj" />
+  <Project Path="Feii.Render/Feii.Render.csproj" />
+  <Project Path="Feii.Sandbox/Feii.Sandbox.csproj" />
+  <Project Path="Feii.Shared/Feii.Shared.csproj" />
+  <Project Path="Feii.Support/Feii.Support.csproj" />
+  <Project Path="Feii.Tests/Feii.Tests.csproj" />
+  <Project Path="Feii.UI.Acceleration/Feii.UI.Acceleration.csproj" />
+  <Project Path="Feii.UI.Interface/Feii.UI.Interface.csproj" />
+  <Project Path="Feii.UI.Portal/Feii.UI.Portal.csproj" />
+  <Project Path="Feii.UI.Text/Feii.UI.Text.csproj" />
+</Solution>

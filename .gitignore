@@ -1,0 +1,42 @@
+# ========== .NET 构建输出 ==========
+bin/
+obj/
+*.nupkg
+*.snupkg
+project.assets.json
+project.nuget.cache
+*.nuget.*
+
+# ========== IDE 和编辑器 ==========
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+
+# ========== 操作系统 ==========
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# ========== 备份目录（由Trae Work定时生成，不入库） ==========
+05备份/
+
+# ========== 工作记录临时文件 ==========
+07工作记录/
+
+# ========== Trae 上传缓存 ==========
+.uploads/
+
+# ========== Trae 内部配置（含敏感信息，不入库） ==========
+# .trae/ 目录包含Skills/Rules/Locks等核心配置，需要入库
+# 但排除运行时锁文件
+.trae/locks/file_locks.json
+
+# ========== NuGet 本地包缓存 ==========
+packages/
+
+# ========== 开源软件库参考代码（体积巨大，不入库） ==========
+03开源软件库/

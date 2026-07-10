@@ -1,0 +1,171 @@
+# Feii项目质量关卡配置
+# 文件路径: d:\000Feii-00\.trae\config\quality_gates.yaml
+# 创建日期: 2026-07-10
+# 版本: v1.0
+
+# 标准质量关卡定义
+standard_gates:
+  gate_1_compilation:
+    name: "编译通过"
+    criteria:
+      - "0错误"
+      - "0警告"
+    enforcement: "强制"
+    failure_action: "停止提交"
+    execution_order: 1
+    agents: ["所有Agent"]
+    tools: ["build-mcp"]
+
+  gate_2_unit_test:
+    name: "单元测试"
+    criteria:
+      - "覆盖率≥80%"
+      - "覆盖率≥90%（核心几何层）"
+      - "覆盖率≥85%（UI框架层）"
+      - "所有测试通过"
+    enforcement: "强制"
+    failure_action: "修复后重试"
+    execution_order: 2
+    agents: ["TestAgent"]
+    tools: ["test-mcp", "coverage-mcp"]
+
+  gate_3_architecture_compliance:
+    name: "架构合规"
+    criteria:
+      - "依赖单向"
+      - "接口隔离"
+      - "命名空间正确"
+      - "精度配置正确"
+      - "计算加速降级正确"
+    enforcement: "强制"
+    failure_action: "修复后重试"
+    execution_order: 3
+    agents: ["ReviewAgent", "ArchitectAgent"]
+    skills: ["architecture-compliance"]
+
+  gate_4_performance:
+    name: "性能测试"
+    criteria:
+      - "10万顶点变换≤10ms"
+      - "部件加载≤300ms"
+      - "高频交互响应≤50ms"
+    enforcement: "推荐"
+    failure_action: "优化建议"
+    execution_order: 4
+    agents: ["TestAgent"]
+    tools: ["benchmark-mcp"]
+    modules: ["Feii.Core", "Feii.Render", "Feii.App"]
+
+  gate_5_integration:
+    name: "集成测试"
+    criteria:
+      - "跨模块调用正常"
+      - "接口兼容性正常"
+      - "依赖关系正常"
+    enforcement: "强制"
+    failure_action: "协调修复"
+    execution_order: 5
+    agents: ["TestAgent"]
+    tools: ["test-mcp"]
+
+# 质量关卡执行流程
+gate_workflow:
+  steps:
+    - step: 1
+      description: "Agent开发完成→提交gate_1_compilation检查"
+      trigger: "代码提交"
+      
+    - step: 2
+      description: "gate_1通过→执行gate_2_unit_test"
+      trigger: "gate_1 PASS"
+      
+    - step: 3
+      description: "gate_2通过→执行gate_3_architecture_compliance"
+      trigger: "gate_2 PASS"
+      
+    - step: 4
+      description: "gate_3通过→执行gate_4_performance（可选）"
+      trigger: "gate_3 PASS"
+      condition: "核心模块"
+      
+    - step: 5
+      description: "gate_4通过→执行gate_5_integration"
+      trigger: "gate_4 PASS 或 gate_3 PASS（非核心模块）"
+      
+    - step: 6
+      description: "所有gate通过→批准提交"
+      trigger: "gate_5 PASS"
+
+# 模块特定质量关卡
+module_gates:
+  Feii.Core:
+    required_gates: ["compilation", "unit_test", "architecture_compliance", "performance"]
+    coverage_requirement: "≥90%"
+    
+  Feii.Render:
+    required_gates: ["compilation", "unit_test", "architecture_compliance", "performance"]
+    coverage_requirement: "≥80%"
+    
+  Feii.App:
+    required_gates: ["compilation", "unit_test", "architecture_compliance", "performance", "integration"]
+    coverage_requirement: "≥80%"
+    
+  Feii.UI.Interface:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥85%"
+    
+  Feii.Shared:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥80%"
+    
+  Feii.Project:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥80%"
+    
+  Feii.Support:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥80%"
+    
+  Feii.Exchange:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥75%"
+    
+  Feii.Plus:
+    required_gates: ["compilation", "unit_test", "architecture_compliance"]
+    coverage_requirement: "≥75%"
+
+# 质量关卡报告格式
+report_template: |
+  ## 质量关卡验证报告
+  
+  **模块**: {ModuleName}
+  **验证时间**: {Timestamp}
+  **验证结果**: {PASS/FAIL}
+  
+  ### Gate 1: 编译通过
+  - 状态: {PASS/FAIL}
+  - 错误数: {ErrorCount}
+  - 警告数: {WarningCount}
+  
+  ### Gate 2: 单元测试
+  - 状态: {PASS/FAIL}
+  - 覆盖率: {Coverage}%
+  - 通过率: {PassRate}%
+  
+  ### Gate 3: 架构合规
+  - 状态: {PASS/FAIL}
+  - 合规项: {CompliantItems}/{TotalItems}
+  
+  ### Gate 4: 性能测试（可选）
+  - 状态: {PASS/FAIL/N/A}
+  - 性能数据: {PerformanceData}
+  
+  ### Gate 5: 集成测试
+  - 状态: {PASS/FAIL}
+  - 场景通过: {Passed}/{Total}
+  
+  ### 问题清单
+  {ProblemList}
+  
+  ### 改进建议
+  {ImprovementSuggestions}

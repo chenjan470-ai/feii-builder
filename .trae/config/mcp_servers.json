@@ -1,0 +1,72 @@
+{
+  "mcpServers": {
+    "git-mcp": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/git-mcp-server"],
+      "env": {
+        "GIT_REPO_PATH": "d:\\000Feii-00\\06Codes\\Feii"
+      },
+      "description": "Git操作MCP服务器，用于所有Agent提交代码",
+      "priority": "P0",
+      "agents": ["所有Agent"]
+    },
+    "test-mcp": {
+      "command": "dotnet",
+      "args": ["test", "--logger", "trx", "--verbosity", "normal"],
+      "env": {
+        "TEST_PROJECT_PATH": "d:\\000Feii-00\\06Codes\\Feii\\Feii.Tests"
+      },
+      "description": "测试运行MCP服务器，用于TestAgent执行测试",
+      "priority": "P0",
+      "agents": ["TestAgent"]
+    },
+    "build-mcp": {
+      "command": "dotnet",
+      "args": ["build", "--configuration", "Release", "--warnaserror"],
+      "env": {
+        "BUILD_PROJECT_PATH": "d:\\000Feii-00\\06Codes\\Feii\\Feii.sln"
+      },
+      "description": "编译检查MCP服务器，用于所有Agent编译验证",
+      "priority": "P0",
+      "agents": ["所有Agent"]
+    },
+    "coverage-mcp": {
+      "command": "dotnet",
+      "args": ["test", "--collect:\"XPlat Code Coverage\"", "--results-directory", "./coverage"],
+      "env": {
+        "TEST_PROJECT_PATH": "d:\\000Feii-00\\06Codes\\Feii\\Feii.Tests"
+      },
+      "description": "覆盖率收集MCP服务器，用于TestAgent检查覆盖率",
+      "priority": "P1",
+      "agents": ["TestAgent"]
+    },
+    "benchmark-mcp": {
+      "command": "dotnet",
+      "args": ["run", "--project", "Feii.PerformanceTests", "--configuration", "Release"],
+      "env": {
+        "BENCHMARK_PROJECT_PATH": "d:\\000Feii-00\\06Codes\\Feii\\Feii.PerformanceTests"
+      },
+      "description": "性能基准MCP服务器，用于TestAgent执行性能测试",
+      "priority": "P2",
+      "agents": ["TestAgent"]
+    }
+  },
+  
+  "mcpConfigurationNotes": {
+    "安装依赖": [
+      "npm install -g @anthropic-ai/git-mcp-server",
+      "确保dotnet SDK已安装（.NET 10）"
+    ],
+    "配置方式": [
+      "Settings → MCP Servers → Add",
+      "导入mcp_servers.json配置"
+    ],
+    "使用场景": {
+      "git-mcp": "代码提交、分支管理、Worktree操作",
+      "test-mcp": "单元测试执行、集成测试执行",
+      "build-mcp": "编译验证、警告检查",
+      "coverage-mcp": "覆盖率统计、覆盖率报告",
+      "benchmark-mcp": "性能基准测试、性能指标验证"
+    }
+  }
+}
